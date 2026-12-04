@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>24HD W3U Generator - Dark olo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+    }
+
+    body {
+      max-width: 750px;
+      margin: 15px auto;
+      padding: 0 12px;
+      line-height: 1.5;
+      background: #121212;
+      color: #e0e0e0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1 {
+      color: #ffffff;
+      margin-bottom: 15px;
+      font-size: clamp(20px, 5vw, 24px);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #333;
+      width: 100%;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      font-weight: 500;
+      color: #bbb;
+      font-size: clamp(14px, 3vw, 15px);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      font-size: clamp(16px, 4vw, 17px);
+      background: #2d2d2d;
+      color: #fff;
+      transition: border 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .row div {
+      flex: 1 1 120px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      font-size: clamp(16px, 4vw, 17px);
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: background 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      background: #4b5563;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-direction: column;
+    }
+
+    #status {
+      margin: 10px 0;
+      color: #9ca3af;
+      white-space: pre-wrap;
+      font-size: clamp(13px, 3vw, 14px);
+      word-break: break-word;
+      line-height: 1.6;
+    }
+
+    pre {
+      background: #18181b;
+      color: #a1a1aa;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      border: 1px solid #27272a;
+      margin-top: 10px;
+      font-size: clamp(12px, 2.8vw, 13px);
+      max-height: 250px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .small {
+      font-size: clamp(12px, 2.8vw, 13px);
+      color: #888;
+      margin-top: 4px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .helper-box {
+      background: #172554;
+      border: 1px solid #1e40af;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: clamp(12px, 2.8vw, 13px);
+      color: #93c5fd;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .helper-box a {
+      color: #bfdbfe;
+      text-decoration: underline;
+      display: inline-block;
+      word-break: break-all;
+    }
+
+    .toggle-btn {
+      background: #374151;
+      margin-top: 4px;
+    }
+
+    .toggle-btn:hover {
+      background: #4b5563;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        margin: 30px auto;
+        padding: 0 15px;
+      }
+      h1 {
+        text-align: left;
+      }
+      .btn-group {
+        flex-direction: row;
+      }
+      pre {
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding: 0 10px;
+      }
+      .card {
+        padding: 12px;
+      }
+      .row {
+        gap: 8px;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <h1>📺 24HD W3U Generator ..SAMORN..olo..</h1>
+  <div class="helper-box">
+   💡 <strong>แนะนำ:</strong> ค้นหารายการหมวดหมู่ที่ต้องการจากเว็บไซต์หลักโดยตรง: <a href="https://www.24hd.media" target="_blank" rel="noopener noreferrer">24hd.media</a>
+  </div>
+  <div class="card">
+   <label>🔗 URL หมวดหมู่</label> <input type="text" id="catUrl" value="https://www.24hd.media/category/.../" placeholder="https://www.24hd.media/category/.../">
+   <div class="small">เฉพาะหนัง ทุกหมวดหมู่จาก 24hd.media (จำกัดสูงสุดไม่เกิน 3 หน้าต่อครั้ง)</div>
+   <div class="row">
+    <div>
+     <label>หน้าเริ่ม (1)</label> <input type="number" id="start" value="1" min="1" max="99">
+    </div>
+    <div>
+     <label>หน้าสิ้นสุด (สูงสุด 3)</label> <input type="number" id="end" value="3" min="1" max="99">
+    </div>
+   </div>
+   <button id="btnRun" onclick="gen()">🚀 เริ่มสร้างรายการ</button>
+  </div>
+  <p id="status"></p>
+  <div id="result" style="display:none">
+   <div class="btn-group">
+    <button onclick="copy()" style="background:#059669;">📋 คัดลอก W3U</button>
+    <button onclick="downloadW3u()" style="background:#d97706;">📥 ดาวน์โหลด .w3u</button>
+    <button onclick="toggleJsonView()" class="toggle-btn" style="background:#4f46e5;">🔁 แสดง JSON</button>
+   </div>
+   <pre id="out"></pre>
+  </div>
+  <script>
+const WORKER_URL = "https://ezmovies.samornnovember.workers.dev/";
+const SECRET_TOKEN = "ใส่มาทำไม olo"; 
+
+const btn = document.getElementById("btnRun");
+const statusEl = document.getElementById("status");
+const resultDiv = document.getElementById("result");
+const outPre = document.getElementById("out");
+
+let cooldownTimer = null;
+let currentW3uData = '';
+let currentJsonData = null;
+let showJson = false;
+
+async function gen(){
+  const url = document.getElementById("catUrl").value.trim();
+  const s = parseInt(document.getElementById("start").value) || 1;
+  const e = parseInt(document.getElementById("end").value) || 1;
+
+  if(!url.startsWith("https://www.24hd.media/")){
+    statusEl.textContent = "❌ ต้องเป็นลิงก์จาก 24hd.media เท่านั้น";
+    return;
+  }
+
+  if ((e - s + 1) > 3) {
+    statusEl.textContent = "⚠️ เพื่อป้องกันระบบล่มและโดนบล็อก IP กรุณากำหนดช่วงหน้าไม่เกินครั้งละ 3 หน้าครับ";
+    return;
+  }
+
+  if (s > e) {
+    statusEl.textContent = "❌ หน้าเริ่มต้องน้อยกว่าหรือเท่ากับหน้าสิ้นสุด";
+    return;
+  }
+
+  btn.disabled = true;
+  statusEl.textContent = `⏳ กำลังประมวลผลข้อมูลจากเซิร์ฟเวอร์...`;
+  resultDiv.style.display = "none";
+  showJson = false;
+
+  try{
+    const res = await fetch(`${WORKER_URL}?url=${encodeURIComponent(url)}&start=${s}&end=${e}&token=${SECRET_TOKEN}`);
+    const txt = await res.text();
+    if(!res.ok) throw txt;
+
+    // เก็บข้อมูล M3U ดั้งเดิม (จะแปลงเป็น W3U)
+    const rawM3u = txt;
+    
+    // แปลง M3U เป็น W3U (รูปแบบเดียวกับ M3U แต่เปลี่ยนนามสกุล)
+    // และเพิ่ม referer ในแต่ละ URL
+    currentW3uData = convertM3uToW3u(rawM3u);
+    
+    // แปลงเป็น JSON ตามโครงสร้างที่กำหนด
+    currentJsonData = convertM3uToJson(rawM3u);
+    
+    // แสดงผล W3U เป็นค่าเริ่มต้น
+    outPre.textContent = currentW3uData;
+    resultDiv.style.display = "block";
+    showJson = false;
+
+    if(rawM3u.startsWith("#EXTM3U")){
+      statusEl.textContent = "✅ เสร็จสิ้น! สามารถคัดลอกหรือดาวน์โหลดไฟล์ W3U ได้เลย (คลิกปุ่ม JSON เพื่อดูข้อมูลแบบมีโครงสร้าง)";
+    }else{
+      statusEl.textContent = "⚠️ แจ้งเตือน:\n" + rawM3u;
+    }
+  }catch(err){
+    statusEl.textContent = "❌ ผิดพลาด: " + err;
+  } finally {
+    btn.textContent = `⏳ กรุณารอ (5s)`;
+    let countdown = 5;
+    cooldownTimer = setInterval(() => {
+      countdown--;
+      if (countdown > 0) {
+        btn.textContent = `⏳ กรุณารอ (${countdown}s)`;
+      } else {
+        clearInterval(cooldownTimer);
+        btn.disabled = false;
+        btn.textContent = "🚀 เริ่มสร้างรายการ";
+      }
+    }, 1000);
+  }
+}
+
+function convertM3uToW3u(m3uText) {
+  // เปลี่ยนหัวข้อเป็น #EXTW3U และเพิ่ม referer ให้ทุก URL
+  const lines = m3uText.split('\n');
+  let result = [];
+  let i = 0;
+  while (i < lines.length) {
+    let line = lines[i].trim();
+    if (line.startsWith('#EXTM3U')) {
+      result.push('#EXTW3U');
+      i++;
+      continue;
+    }
+    if (line.startsWith('#EXTINF:')) {
+      // เก็บ #EXTINF และชื่อ
+      let extinf = line;
+      result.push(extinf);
+      i++;
+      // ตรวจสอบบรรทัดถัดไปเป็น URL หรือไม่
+      if (i < lines.length) {
+        let next = lines[i].trim();
+        if (next.startsWith('http')) {
+          // เพิ่ม referer ต่อท้าย URL โดยใช้เครื่องหมาย | (หรือ ;) 
+          // ใช้ | เพื่อให้ parser อ่านง่าย
+          let urlWithRef = next + ' | referer=https://www.24hd.media';
+          result.push(urlWithRef);
+          i++;
+          continue;
+        }
+      }
+      continue;
+    }
+    // ถ้าเป็น URL ปกติที่ไม่ได้อยู่หลัง #EXTINF (กรณีพิเศษ)
+    if (line.startsWith('http')) {
+      result.push(line + ' | referer=https://www.24hd.media');
+      i++;
+      continue;
+    }
+    // บรรทัดอื่น ๆ (เช่น #EXTIMG, #EXTINFO) ให้เก็บไว้เหมือนเดิม
+    result.push(line);
+    i++;
+  }
+  return result.join('\n');
+}
+
+function convertM3uToJson(m3uText) {
+  // ดึงชื่อหมวดหมู่จาก URL
+  const catInput = document.getElementById("catUrl").value.trim();
+  const segments = catInput.split('/').filter(Boolean);
+  const categoryName = segments[segments.length - 1] || 'unknown';
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('th-TH', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+
+  const result = {
+    name: categoryName,
+    author: `อัพเดต ${dateStr} | ${timeStr}`,
+    image: "https://www.24hd.vip/wp-content/uploads/2026/03/cropped-24-HD.jpg",
+    stations: []
+  };
+
+  // แยกบรรทัด
+  const lines = m3uText.split('\n');
+  let current = null;
+
+  for (let line of lines) {
+    line = line.trim();
+    if (!line) continue;
+
+    if (line.startsWith('#EXTINF:')) {
+      // ดึงชื่อจาก #EXTINF: -1,ชื่อ
+      const match = line.match(/#EXTINF:.*?,\s*(.*)$/);
+      if (match) {
+        const name = match[1].trim();
+        current = { name, image: '', url: '', referer: 'https://www.24hd.media', info: '' };
+      }
+    } else if (line.startsWith('#EXTIMG:')) {
+      if (current) {
+        const img = line.replace('#EXTIMG:', '').trim();
+        current.image = img;
+      }
+    } else if (line.startsWith('#EXTINFO:')) {
+      if (current) {
+        const info = line.replace('#EXTINFO:', '').trim();
+        current.info = info;
+      }
+    } else if (line.startsWith('http')) {
+      if (current) {
+        let url = line.trim();
+        // ดึง referer ออกจาก URL ถ้ามี (รูปแบบ ... | referer=...)
+        const refMatch = url.match(/\|\s*referer=(https?:\/\/[^\s]+)/);
+        if (refMatch) {
+          current.referer = refMatch[1];
+          url = url.replace(/\s*\|\s*referer=.*$/, '').trim();
+        }
+        current.url = url;
+        result.stations.push(current);
+        current = null;
+      }
+    } else if (line.startsWith('#EXTREF:')) {
+      if (current) {
+        const ref = line.replace('#EXTREF:', '').trim();
+        current.referer = ref;
+      }
+    } else if (line.startsWith('#EXTW3U') || line.startsWith('#EXTM3U')) {
+      // ข้าม
+    } else {
+      // บรรทัดอื่นๆ
+      if (current && !current.url && !line.startsWith('#')) {
+        // อาจเป็นชื่อที่ไม่มี #EXTINF? แต่เราไม่ใช้
+      }
+    }
+  }
+
+  // ถ้าไม่มีสถานีเลย ให้ลองแยกแบบง่ายด้วย regex
+  if (result.stations.length === 0) {
+    const regex = /#EXTINF:.*?,\s*(.*?)\s*\n\s*(http[^\s]+)/g;
+    let match;
+    while ((match = regex.exec(m3uText)) !== null) {
+      let url = match[2].trim();
+      let referer = 'https://www.24hd.media';
+      const refMatch = url.match(/\|\s*referer=(https?:\/\/[^\s]+)/);
+      if (refMatch) {
+        referer = refMatch[1];
+        url = url.replace(/\s*\|\s*referer=.*$/, '').trim();
+      }
+      result.stations.push({
+        name: match[1].trim(),
+        image: '',
+        url: url,
+        referer: referer,
+        info: ''
+      });
+    }
+  }
+
+  return result;
+}
+
+function toggleJsonView() {
+  if (!currentJsonData) return;
+  showJson = !showJson;
+  if (showJson) {
+    outPre.textContent = JSON.stringify(currentJsonData, null, 2);
+  } else {
+    outPre.textContent = currentW3uData;
+  }
+}
+
+function copy(){
+  navigator.clipboard.writeText(outPre.textContent);
+  alert("✅ คัดลอกเรียบร้อยแล้ว");
+}
+
+function downloadW3u() {
+  const text = outPre.textContent;
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  
+  const catInput = document.getElementById("catUrl").value.trim();
+  const segments = catInput.split('/').filter(Boolean);
+  const categoryName = segments[segments.length - 1] || 'playlist';
+  
+  // เปลี่ยนนามสกุลเป็น .w3u หรือ .json
+  const ext = showJson ? 'json' : 'w3u';
+  a.download = `24hd_${categoryName}.${ext}`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+ </body>
+</html>
